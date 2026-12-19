@@ -124,9 +124,17 @@ nav#mainNav button.active{background:rgba(45,226,255,.13);color:var(--cyan);bord
 .profile-form .field{margin-bottom:0;}
 .profile-form .btn{align-self:flex-start;}
 .history-strip{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;}
-.pill{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;background:rgba(0,230,118,.13);color:var(--green);border:1px solid rgba(0,230,118,.35);}
-.pill.low{background:rgba(255,59,92,.13);color:var(--red);border-color:rgba(255,59,92,.38);}
+/* Default tier = purple (2.00x – 9.99x) */
+.pill{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;background:rgba(168,85,247,.18);color:#b565ff;border:1px solid rgba(168,85,247,.55);}
 
+/* Low tier = red (< 2.00x) */
+.pill.low{background:rgba(255,59,92,.13);color:#ff3b5c;border:1px solid rgba(255,59,92,.38);}
+
+/* High tier = maroon (≥ 10.00x) — glowing + star */
+.pill.high{background:rgba(128,0,32,.42);color:#ff6b8a;border:1px solid #a91e3f;box-shadow:0 0 12px rgba(169,30,63,.75);font-weight:900;}
+.pill.high::before{content:"★ ";font-size:9px;}
+.pill.high{background:rgba(255,193,7,.20);color:#ffc107;border-color:rgba(255,193,7,.6);box-shadow:0 0 10px rgba(255,193,7,.4);font-weight:900;}
+.pill.high::before{content:"★ ";font-size:9px;}
 .field{display:flex;flex-direction:column;gap:5px;}
 .field label{font-size:11px;color:var(--muted);letter-spacing:.4px;}
 input[type="number"],input[type="tel"],input[type="text"],select{
@@ -539,9 +547,10 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
 
 /* ---------- SHORT SCREENS (iPhone SE 1st gen, etc.) ---------- */
 @media (max-width: 880px) and (max-height: 620px) {
-  .history-wrap { display: none; }  /* save vertical space */
-  .monitor-wrap { min-height: 160px; height: 28vh; height: 28dvh; }
-  .feed-box { max-height: 90px; }
+  .monitor-wrap { min-height: 160px; height: 26vh; height: 26dvh; }
+  .feed-box { max-height: 80px; }
+  .history-label { font-size: 8px; margin-bottom: 3px; }
+  .pill { font-size: 9.5px; padding: 2px 5px; }
 }
 
 /* ---------- LANDSCAPE PHONES ---------- */

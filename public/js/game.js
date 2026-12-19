@@ -249,7 +249,11 @@ function renderHistoryStrip() {
   }
   strip.innerHTML = game.history.slice(0, 10).map((h) => {
     const m = Number(h.crashPoint || 1);
-    return `<div class="pill ${m < 2 ? 'low' : ''}">${m.toFixed(2)}x</div>`;
+    let cls = '';
+    if (m < 2) cls = 'low';        // red
+    else if (m >= 10) cls = 'high'; // maroon + star + glow
+    // otherwise default = purple
+    return `<div class="pill ${cls}">${m.toFixed(2)}x</div>`;
   }).join('');
 }
 
