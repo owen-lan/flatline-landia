@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>FLATLINE ADMIN — Powered by Landia</title>
+<link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+
+<div id="loginView" class="login-view">
+  <div class="login-card">
+    <div class="login-brand">FLATLINE <span>ADMIN</span></div>
+    <form id="loginForm">
+      <label>Username</label>
+      <input id="loginUsername" autocomplete="username" required />
+      <label>Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required />
+      <button type="submit" class="btn btn-primary">Login</button>
+      <div id="loginError" class="form-error"></div>
+    </form>
+    <div class="login-foot">Operator access only · Powered by Landia</div>
+  </div>
+</div>
+
+<div id="appView" hidden>
+  <header class="app-header">
+    <div class="brand">FLATLINE <span>ADMIN</span></div>
+    <div class="header-right">
+      <div class="admin-chip">
+        <span id="adminUsername">—</span>
+        <span id="adminRole" class="role">—</span>
+      </div>
+      <button id="logoutBtn" class="btn btn-ghost small">Logout</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="payments">Payments <span id="payBadge" class="badge" hidden>0</span></button>
+    <button data-tab="game">Game Control</button>
+    <button data-tab="users">Users</button>
+    <button data-tab="broadcast">Broadcast</button>
+    <button data-tab="audit">Audit Log</button>
+  </nav>
+
+  <main>
+    <section id="tab-overview" class="tab"></section>
+    <section id="tab-payments" class="tab" hidden></section>
+    <section id="tab-game" class="tab" hidden></section>
+    <section id="tab-users" class="tab" hidden></section>
+    <section id="tab-broadcast" class="tab" hidden></section>
+    <section id="tab-audit" class="tab" hidden></section>
+  </main>
+
+  <footer class="app-footer">FLATLINE Admin · Powered by Landia</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

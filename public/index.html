@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>FLATLINE — Powered by Landia</title>
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="authView" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand">FLATLINE <span>POWERED BY LANDIA</span></div>
+
+    <div class="auth-tabs">
+      <button id="tabLogin" class="auth-tab active" type="button">Login</button>
+      <button id="tabSignup" class="auth-tab" type="button">Sign Up</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <label>Username or Phone</label>
+      <input id="loginIdentifier" autocomplete="username" required />
+      <label>Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required />
+      <button type="submit" class="btn btn-primary">Login</button>
+      <div id="loginError" class="form-error"></div>
+    </form>
+
+    <form id="signupForm" class="auth-form" hidden>
+      <label>Username</label>
+      <input id="signupUsername" autocomplete="username" required />
+      <label>Phone (M-Pesa)</label>
+      <input id="signupPhone" inputmode="tel" placeholder="07XX XXX XXX" required />
+      <label>Password (8+ chars, letters &amp; numbers)</label>
+      <input id="signupPassword" type="password" autocomplete="new-password" required />
+      <label>4-Digit Transaction PIN (for withdrawals)</label>
+      <input id="signupPin" type="password" inputmode="numeric" maxlength="4" required />
+      <label>Confirm PIN</label>
+      <input id="signupPin2" type="password" inputmode="numeric" maxlength="4" required />
+      <button type="submit" class="btn btn-primary">Create Account</button>
+      <div id="signupError" class="form-error"></div>
+    </form>
+
+    <div class="auth-foot">Wallet secured server-side · Powered by Landia</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appView" hidden>
+  <header class="app-header">
+    <div class="brand">FLATLINE <span>POWERED BY LANDIA</span></div>
+    <div class="header-right">
+      <div class="user-chip">
+        <span id="userName">—</span>
+        <span id="userId" class="uid">—</span>
+      </div>
+      <div class="bal-pill">
+        KES <b id="headerBalance">0.00</b>
+        <button id="refreshBalBtn" class="icon-btn" title="Refresh balance">↻</button>
+      </div>
+      <button id="soundBtn" class="icon-btn" title="Toggle sound">🔊</button>
+      <button id="logoutBtn" class="btn btn-ghost small">Logout</button>
+    </div>
+  </header>
+
+  <nav id="mainNav">
+    <button data-view="game" class="active">Monitor</button>
+    <button data-view="wallet">Wallet</button>
+    <button data-view="messages">Messages <span id="msgBadge" class="badge" hidden>0</span></button>
+    <button data-view="history">History</button>
+    <button data-view="bonuses">Bonuses</button>
+    <button data-view="profile">Profile</button>
+    <button data-view="account">Account</button>
+  </nav>
+
+  <main id="appMain">
+    <!-- GAME -->
+    <section id="view-game" class="view">
+      <div class="game-layout">
+        <section class="monitor-wrap">
+          <canvas id="ecgCanvas"></canvas>
+          <div class="hud">
+            <div class="hud-top">
+              <div class="vital-box">
+                <div class="vital-label">Heart Rate</div>
+                <div class="vital-val" id="bpmText">72 BPM</div>
+              </div>
+              <div class="vital-box" style="text-align:right">
+                <div class="vital-label">Round</div>
+                <div class="vital-val small" id="roundIdText">#—</div>
+              </div>
+            </div>
+            <div class="center-readout">
+              <div class="multiplier" id="multiplierText">1.00x</div>
+              <div class="status-text" id="statusText">CONNECTING...</div>
+            </div>
+            <div class="monitor-foot">
+              <span>LEAD II · 25 mm/s</span>
+              <span id="respLabel">RESP 16/min</span>
+            </div>
+          </div>
+          <div class="countdown-bar"><div class="countdown-fill" id="countdownFill"></div></div>
+        </section>
+
+        <aside class="game-side">
+          <div class="history-wrap">
+            <div class="history-label">PREVIOUS ROUNDS</div>
+            <div class="history-strip" id="historyStrip">
+              <div class="pill">—</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Bet Amount (KES) <span class="limit-hint">Min 20 · Max 20,000</span></label>
+            <div class="stake-row">
+              <input id="stakeInput" type="number" value="100" min="20" max="20000" step="10" inputmode="numeric" />
+              <button class="quick-btn" data-add="50" type="button">+50</button>
+              <button class="quick-btn" data-add="200" type="button">+200</button>
+              <button class="quick-btn" id="halfBtn" type="button">½</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Auto Cashout (x) — executed server-side</label>
+            <input id="autoCashInput" type="number" placeholder="e.g. 2.00" step="0.1" min="1.1" inputmode="decimal" />
+          </div>
+
+          <button id="betBtn" class="btn btn-bet">PLACE BET</button>
+          <button id="cashoutBtn" class="btn btn-cashout" disabled>DEFIB / CASH OUT</button>
+
+          <div class="feed-box" id="feedBox">
+            <div class="feed-title">Live Pulse Feed</div>
+          </div>
+
+          <div class="fair-box">
+            <div><b>Provably Fair Hash:</b> <span id="hashText">—</span></div>
+            <div id="seedText" style="margin-top:4px"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- WALLET -->
+    <section id="view-wallet" class="view" hidden>
+      <div class="panel-view">
+        <h2>Wallet</h2>
+        <div class="cards">
+          <div class="stat-card"><div class="stat-label">Available</div><div class="stat-val" data-balance-available>KES 0.00</div></div>
+          <div class="stat-card"><div class="stat-label">Locked (withdrawals)</div><div class="stat-val" data-balance-locked>KES 0.00</div></div>
+          <div class="stat-card"><div class="stat-label">Total</div><div class="stat-val" data-balance-total>KES 0.00</div></div>
+        </div>
+        <div class="action-row">
+          <button id="openDepositBtn" class="btn btn-primary">Deposit</button>
+          <button id="openWithdrawBtn" class="btn btn-secondary">Withdraw</button>
+          <button id="walletRefreshBtn" class="btn btn-ghost">↻ Refresh Balance</button>
+        </div>
+        <div class="deposit-info">
+          <h3>Landia Payment Details</h3>
+          <div id="depositInfoBox"></div>
+        </div>
+        <h3>Recent Transactions</h3>
+        <div id="walletRecent" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section id="view-messages" class="view" hidden>
+      <div class="panel-view">
+        <div class="panel-head">
+          <h2>Messages</h2>
+          <div class="action-row">
+            <button id="messagesRefreshBtn" class="btn btn-ghost">↻ Refresh</button>
+            <button id="markAllReadBtn" class="btn btn-ghost">Mark all read</button>
+          </div>
+        </div>
+        <div id="messagesList" class="messages-list"></div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="view-history" class="view" hidden>
+      <div class="panel-view">
+        <div class="panel-head">
+          <h2>Transaction History</h2>
+          <button id="historyRefreshBtn" class="btn btn-ghost">↻ Refresh</button>
+        </div>
+        <div id="historyTable" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- BONUSES -->
+    <section id="view-bonuses" class="view" hidden>
+      <div class="panel-view">
+        <div class="panel-head">
+          <h2>Bonuses &amp; Gifts</h2>
+          <button id="rewardsRefreshBtn" class="btn btn-ghost">↻ Refresh</button>
+        </div>
+        <div id="rewardsList" class="rewards-list"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view" hidden>
+      <div class="panel-view">
+        <h2>Profile</h2>
+        <div class="cards">
+          <div class="stat-card"><div class="stat-label">User ID</div><div class="stat-val small mono" id="profileUserId">—</div></div>
+          <div class="stat-card"><div class="stat-label">Joined</div><div class="stat-val small" id="profileCreated">—</div></div>
+        </div>
+
+        <h3>Account Info</h3>
+        <div class="profile-form">
+          <div class="field">
+            <label>Username</label>
+            <input id="profileUsername" autocomplete="username" />
+            <button id="profileSaveUsername" class="btn btn-primary small" type="button">Save Username</button>
+          </div>
+          <div class="field">
+            <label>Phone (M-Pesa)</label>
+            <input id="profilePhone" inputmode="tel" placeholder="07XX XXX XXX" />
+            <button id="profileSavePhone" class="btn btn-primary small" type="button">Save Phone</button>
+          </div>
+        </div>
+
+        <h3>Security</h3>
+        <div class="profile-form">
+          <div class="field">
+            <label>Current Password</label>
+            <input id="profileCurrentPw" type="password" autocomplete="current-password" />
+          </div>
+          <div class="field">
+            <label>New Password (8+ chars, letters &amp; numbers)</label>
+            <input id="profileNewPw" type="password" autocomplete="new-password" />
+          </div>
+          <button id="profileSavePassword" class="btn btn-primary small" type="button">Change Password</button>
+        </div>
+
+        <div class="profile-form" style="margin-top:14px;">
+          <div class="field">
+            <label>Current 4-Digit PIN</label>
+            <input id="profileCurrentPin" type="password" inputmode="numeric" maxlength="4" />
+          </div>
+          <div class="field">
+            <label>New 4-Digit PIN</label>
+            <input id="profileNewPin" type="password" inputmode="numeric" maxlength="4" />
+          </div>
+          <button id="profileSavePin" class="btn btn-primary small" type="button">Change PIN</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="view-account" class="view" hidden>
+      <div class="panel-view">
+        <h2>Account</h2>
+        <div class="account-grid">
+          <div class="stat-card"><div class="stat-label">User ID</div><div class="stat-val small mono" id="accUserId">—</div></div>
+          <div class="stat-card"><div class="stat-label">Username</div><div class="stat-val small" id="accUsername">—</div></div>
+          <div class="stat-card"><div class="stat-label">Phone</div><div class="stat-val small" id="accPhone">—</div></div>
+          <div class="stat-card"><div class="stat-label">Created</div><div class="stat-val small" id="accCreated">—</div></div>
+        </div>
+        <div class="cards">
+          <div class="stat-card"><div class="stat-label">Available</div><div class="stat-val" id="accAvailable">KES 0.00</div></div>
+          <div class="stat-card"><div class="stat-label">Locked</div><div class="stat-val" id="accLocked">KES 0.00</div></div>
+          <div class="stat-card"><div class="stat-label">Total</div><div class="stat-val" id="accTotal">KES 0.00</div></div>
+        </div>
+        <div class="action-row">
+          <button id="accRefreshBtn" class="btn btn-primary">↻ Refresh Balances</button>
+        </div>
+        <div class="security-note">
+          <b>Security model:</b> balances, deposits, withdrawals and game payouts are computed and validated on the server.
+          Browser console changes only affect your local display and are overwritten on the next server response.
+          Sessions use HttpOnly cookies; mutations require CSRF tokens.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">FLATLINE · Powered by Landia</footer>
+</div>
+
+<!-- DEPOSIT MODAL -->
+<div class="modal" id="depositModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <b>Deposit Funds</b>
+      <button class="close-btn" id="closeDeposit" type="button">✕</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-dep-tab="mpesa" type="button">M-Pesa</button>
+      <button class="tab-btn" data-dep-tab="crypto" type="button">Crypto</button>
+    </div>
+
+    <div id="depMpesaPanel" class="tab-panel">
+      <div class="field">
+        <label>M-Pesa Phone Number</label>
+        <input id="mpesaPhone" type="tel" placeholder="07XX XXX XXX" inputmode="tel" />
+      </div>
+      <div class="field">
+        <label>Amount (KES) <span class="limit-hint">Min 50 · Max 250,000</span></label>
+        <input id="mpesaAmount" type="number" value="500" min="50" max="250000" step="50" inputmode="numeric" />
+      </div>
+      <button id="mpesaPayBtn" class="btn btn-primary" type="button">Send STK Push</button>
+      <div id="mpesaStatus" class="pay-status"></div>
+      <div class="pay-note">STK push is sent by the server. Deposit is credited after confirmed payment callback (or admin approval in manual mode).</div>
+    </div>
+
+    <div id="depCryptoPanel" class="tab-panel" hidden>
+      <div class="field">
+        <label>Asset &amp; Network</label>
+        <select id="cryptoAsset">
+          <option value="USDT_TRC">USDT — TRON (TRC20)</option>
+          <option value="USDT_ERC">USDT — Ethereum (ERC20)</option>
+          <option value="BTC">Bitcoin (BTC)</option>
+          <option value="ETH">Ethereum (ETH)</option>
+        </select>
+      </div>
+      <div class="crypto-row">
+        <div>
+          <div class="tiny">Amount (KES) — Min 50</div>
+          <input id="cryptoKes" type="number" value="5000" min="50" max="250000" step="100" inputmode="numeric" />
+        </div>
+        <div>
+          <div class="tiny">You send</div>
+          <div class="crypto-amt" id="cryptoAmount">—</div>
+        </div>
+      </div>
+      <div class="address-box">
+        <div class="tiny">Landia deposit address</div>
+        <div class="addr" id="cryptoAddress">—</div>
+        <button class="btn-copy" id="copyAddr" type="button">Copy address</button>
+      </div>
+      <div class="qr-wrap"><canvas id="qrCanvas" width="264" height="264"></canvas></div>
+      <button id="cryptoPayBtn" class="btn btn-primary" type="button">Create Invoice &amp; Show Address</button>
+      <div id="cryptoStatus" class="pay-status"></div>
+      <div class="pay-note">Deposit is credited after the payment provider confirms the transaction via verified webhook (or admin approval in manual mode).</div>
+    </div>
+  </div>
+</div>
+
+<!-- WITHDRAW MODAL -->
+<div class="modal" id="withdrawModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <b>Withdraw Funds</b>
+      <button class="close-btn" id="closeWithdraw" type="button">✕</button>
+    </div>
+
+    <div class="field">
+      <label>Method</label>
+      <select id="wdMethod">
+        <option value="mpesa">M-Pesa</option>
+        <option value="crypto">Crypto</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Amount (KES) <span class="limit-hint">Min 1,000 · Max 250,000</span></label>
+      <input id="wdAmount" type="number" value="1000" min="1000" max="250000" step="50" inputmode="numeric" />
+    </div>
+    <div class="field">
+      <label id="wdDestLabel">M-Pesa Number</label>
+      <input id="wdDestination" type="text" inputmode="tel" placeholder="07XX XXX XXX" />
+    </div>
+    <div class="field">
+      <label>4-Digit Transaction PIN</label>
+      <input id="wdPin" type="password" inputmode="numeric" maxlength="4" />
+    </div>
+    <button id="wdSubmit" class="btn btn-secondary" type="button">Request Withdrawal</button>
+    <div id="wdStatus" class="pay-status"></div>
+    <div class="pay-note">Funds are locked immediately and released on successful payout, or refunded on failure. Minimum KES 1,000 · Maximum KES 250,000.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
