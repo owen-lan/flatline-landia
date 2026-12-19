@@ -1,3 +1,8 @@
+/* ============================================================
+   FLATLINE — USER APP STYLES (index.html)
+   Full file: desktop + mobile + 3-tier history pills
+   ============================================================ */
+
 :root{
   --bg:#020a0f;
   --panel:#071923;
@@ -5,6 +10,10 @@
   --cyan:#2de2ff;
   --red:#ff3b5c;
   --green:#00e676;
+  --purple:#b565ff;
+  --maroon:#ff6b8a;
+  --maroon-bg:#5a0f24;
+  --maroon-border:#a91e3f;
   --text:#e6f7ff;
   --muted:#6c9bb0;
 }
@@ -17,7 +26,7 @@ body{
   color:var(--text);
   overflow:hidden;
 }
-button,input,select{font-family:inherit;}
+button,input,select,textarea{font-family:inherit;}
 button{cursor:pointer;}
 
 /* ---------- AUTH ---------- */
@@ -76,10 +85,14 @@ nav#mainNav{
   flex:0 0 auto;display:flex;gap:6px;padding:8px 12px;
   overflow-x:auto;border-bottom:1px solid rgba(45,226,255,.12);
   background:rgba(4,17,25,.65);
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
 }
+nav#mainNav::-webkit-scrollbar{display:none;}
 nav#mainNav button{
   background:transparent;border:1px solid transparent;color:var(--muted);
   padding:7px 12px;border-radius:8px;font-weight:800;font-size:13px;white-space:nowrap;
+  flex:0 0 auto;
 }
 nav#mainNav button.active{background:rgba(45,226,255,.13);color:var(--cyan);border-color:rgba(45,226,255,.3);}
 .badge{background:var(--red);color:#fff;font-size:10px;font-weight:900;padding:1px 6px;border-radius:20px;margin-left:4px;}
@@ -117,26 +130,39 @@ nav#mainNav button.active{background:rgba(45,226,255,.13);color:var(--cyan);bord
   min-height:0;background:var(--panel);border:1px solid rgba(45,226,255,.16);
   border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;
 }
-.limit-hint{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:4px;}
+
+/* ---------- HISTORY STRIP (3-tier pills) ---------- */
 .history-wrap{margin-bottom:4px;}
-.history-label{font-size:10px;color:var(--muted);letter-spacing:1.2px;margin-bottom:5px;}
-.profile-form{background:var(--panel);border:1px solid rgba(45,226,255,.16);border-radius:11px;padding:13px;margin-bottom:8px;display:flex;flex-direction:column;gap:10px;}
-.profile-form .field{margin-bottom:0;}
-.profile-form .btn{align-self:flex-start;}
-.history-strip{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;}
-/* Default tier = purple (2.00x – 9.99x) */
-.pill{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;background:rgba(168,85,247,.18);color:#b565ff;border:1px solid rgba(168,85,247,.55);}
-
-/* Low tier = red (< 2.00x) */
-.pill.low{background:rgba(255,59,92,.13);color:#ff3b5c;border:1px solid rgba(255,59,92,.38);}
-
-/* High tier = maroon (≥ 10.00x) — glowing + star */
-.pill.high{background:rgba(128,0,32,.42);color:#ff6b8a;border:1px solid #a91e3f;box-shadow:0 0 12px rgba(169,30,63,.75);font-weight:900;}
+.history-label{font-size:10px;color:var(--muted);letter-spacing:1.2px;margin-bottom:5px;text-transform:uppercase;}
+.history-strip{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;}
+.history-strip::-webkit-scrollbar{display:none;}
+.pill{
+  flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;
+  /* Default tier = purple: 2.00x – 9.99x */
+  background:rgba(168,85,247,.18);
+  color:var(--purple);
+  border:1px solid rgba(168,85,247,.55);
+}
+.pill.low{
+  /* Red: < 2.00x */
+  background:rgba(255,59,92,.13);
+  color:var(--red);
+  border:1px solid rgba(255,59,92,.38);
+}
+.pill.high{
+  /* Maroon: ≥ 10.00x — glowing + star */
+  background:var(--maroon-bg);
+  color:var(--maroon);
+  border:1px solid var(--maroon-border);
+  box-shadow:0 0 12px rgba(169,30,63,.75);
+  font-weight:900;
+}
 .pill.high::before{content:"★ ";font-size:9px;}
-.pill.high{background:rgba(255,193,7,.20);color:#ffc107;border-color:rgba(255,193,7,.6);box-shadow:0 0 10px rgba(255,193,7,.4);font-weight:900;}
-.pill.high::before{content:"★ ";font-size:9px;}
+
+/* ---------- INPUTS & BUTTONS ---------- */
 .field{display:flex;flex-direction:column;gap:5px;}
 .field label{font-size:11px;color:var(--muted);letter-spacing:.4px;}
+.limit-hint{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:4px;}
 input[type="number"],input[type="tel"],input[type="text"],select{
   width:100%;background:#03111a;border:1px solid rgba(45,226,255,.24);
   color:#fff;padding:9px 10px;border-radius:8px;font-weight:700;font-size:15px;outline:none;
@@ -211,7 +237,10 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
 .reward-amt{font-weight:900;color:var(--green);font-size:16px;}
 .muted{font-size:11px;color:var(--muted);margin-top:3px;}
 
-/* ---------- ACCOUNT ---------- */
+/* ---------- PROFILE / ACCOUNT ---------- */
+.profile-form{background:var(--panel);border:1px solid rgba(45,226,255,.16);border-radius:11px;padding:13px;margin-bottom:8px;display:flex;flex-direction:column;gap:10px;}
+.profile-form .field{margin-bottom:0;}
+.profile-form .btn{align-self:flex-start;}
 .account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px;}
 .security-note{margin-top:14px;font-size:11.5px;line-height:1.5;color:var(--muted);background:var(--panel2);border:1px solid rgba(45,226,255,.12);border-radius:10px;padding:11px;}
 .security-note b{color:var(--cyan);}
@@ -246,22 +275,19 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
 .toast.show{opacity:1;transform:translate(-50%,0);}
 
 /* ============================================================
-   MOBILE — USER APP (index.html)  ·  comprehensive fix
+   MOBILE — USER APP  ·  polished
    ============================================================ */
 
 @media (max-width: 880px) {
-  /* ---------- Global ---------- */
   html, body {
     height: auto;
     min-height: 100dvh;
     overflow-y: auto;
     overflow-x: hidden;
   }
-  body {
-    display: block;
-  }
+  body { display: block; }
 
-  /* Prevent iOS zoom on input focus — CRITICAL */
+  /* Prevent iOS zoom on input focus */
   input, select, textarea { font-size: 16px !important; }
 
   /* ---------- AUTH ---------- */
@@ -312,7 +338,6 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
   }
   .bal-pill b { font-size: 12.5px; }
 
-  /* Touch-friendly header buttons */
   .icon-btn {
     padding: 0;
     min-width: 34px;
@@ -328,7 +353,6 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
     min-height: 34px;
   }
 
-  /* Nav — horizontal scroll, no wrapping */
   nav#mainNav {
     padding: 5px 8px;
     gap: 4px;
@@ -355,19 +379,18 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
   #view-game { overflow: visible; }
   .app-footer { font-size: 9px; padding: 5px; flex: 0 0 auto; }
 
-  /* ---------- GAME VIEW (the critical one) ---------- */
+  /* ---------- GAME VIEW ---------- */
   .game-layout {
     grid-template-columns: 1fr;
     height: auto;
     gap: 6px;
   }
 
-  /* Monitor — smaller so bet/cashout fit below */
   .monitor-wrap {
-    height: 32vh;
-    height: 32dvh;
-    min-height: 190px;
-    max-height: 320px;
+    height: 30vh;
+    height: 30dvh;
+    min-height: 180px;
+    max-height: 300px;
     border-radius: 12px;
   }
 
@@ -394,16 +417,22 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
     overflow: visible;
   }
 
+  /* History — ALWAYS visible on mobile */
   .history-wrap { margin-bottom: 0; }
-  .history-label { font-size: 9px; letter-spacing: 1px; margin-bottom: 4px; }
+  .history-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
   .history-strip {
     gap: 4px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    padding-bottom: 1px;
   }
   .history-strip::-webkit-scrollbar { display: none; }
-  .pill { padding: 2px 6px; font-size: 10px; }
+  .pill { padding: 3px 7px; font-size: 10.5px; }
 
   .field { gap: 4px; }
   .field label { font-size: 10px; }
@@ -424,7 +453,6 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
     border-radius: 9px;
   }
 
-  /* Big tap targets */
   .btn-bet {
     padding: 13px;
     font-size: 15px;
@@ -467,7 +495,6 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
   .action-row { gap: 6px; margin: 8px 0; }
   .action-row .btn { flex: 1 1 auto; min-width: 0; padding: 10px; font-size: 12.5px; }
 
-  /* Tables scroll horizontally, don't break layout */
   .table-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -534,30 +561,36 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
   .bal-pill { font-size: 10px; padding: 4px 5px; }
   .bal-pill b { font-size: 12px; }
   .monitor-wrap {
-    height: 30vh;
-    height: 30dvh;
-    min-height: 180px;
+    height: 28vh;
+    height: 28dvh;
+    min-height: 170px;
   }
   .multiplier { font-size: clamp(28px, 10vw, 44px); }
   .vital-val { font-size: 14px; }
   .vital-val.small { font-size: 10px; }
   .feed-box { max-height: 110px; }
   .btn-bet, .btn-cashout { font-size: 14px; padding: 12px; }
+  .pill { font-size: 10px; padding: 3px 6px; }
+  .history-label { font-size: 8.5px; }
 }
 
-/* ---------- SHORT SCREENS (iPhone SE 1st gen, etc.) ---------- */
+/* ---------- SHORT SCREENS (iPhone SE 1st gen) ----------
+   Keep history visible — just tighten vertical rhythm
+*/
 @media (max-width: 880px) and (max-height: 620px) {
-  .monitor-wrap { min-height: 160px; height: 26vh; height: 26dvh; }
-  .feed-box { max-height: 80px; }
+  .monitor-wrap { min-height: 150px; height: 25vh; height: 25dvh; }
+  .feed-box { max-height: 75px; min-height: 55px; }
   .history-label { font-size: 8px; margin-bottom: 3px; }
   .pill { font-size: 9.5px; padding: 2px 5px; }
+  .game-side { gap: 5px; padding: 8px; }
 }
 
 /* ---------- LANDSCAPE PHONES ---------- */
 @media (max-width: 880px) and (orientation: landscape) {
-  .monitor-wrap { height: 60vh; height: 60dvh; min-height: 160px; }
+  .monitor-wrap { height: 55vh; height: 55dvh; min-height: 160px; }
   .game-side { gap: 5px; padding: 7px; }
   .feed-box { max-height: 80px; }
+  .history-wrap { display: block; }
 }
 
 /* ---------- SAFE AREA (notched iPhones, Android gesture bar) ---------- */
