@@ -1,6 +1,7 @@
 /* ============================================================
    FLATLINE — USER APP STYLES (index.html)
    Full file: desktop + mobile + 3-tier history pills
+   Mobile: minmax(0,1fr) grid fix + defensive overflow
    ============================================================ */
 
 :root{
@@ -19,7 +20,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 [hidden]{display:none !important;}
-html,body{height:100%;}
+html,body{height:100%;max-width:100%;overflow-x:hidden;}
 body{
   font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   background:radial-gradient(circle at 50% 15%,#0a2736 0%,#020a0f 72%);
@@ -64,13 +65,13 @@ button{cursor:pointer;}
 .form-error{min-height:16px;font-size:12px;color:var(--red);font-weight:700;}
 
 /* ---------- APP SHELL ---------- */
-#appView{height:100vh;height:100dvh;display:flex;flex-direction:column;}
+#appView{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:100%;}
 .app-header{
   height:56px;flex:0 0 56px;
   background:rgba(4,17,25,.92);
   border-bottom:1px solid rgba(45,226,255,.16);
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 14px;gap:10px;z-index:20;
+  padding:0 14px;gap:10px;z-index:20;max-width:100%;
 }
 .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:1.6px;font-size:17px;color:var(--cyan);white-space:nowrap;}
 .brand span{font-size:9px;font-weight:700;letter-spacing:1px;background:rgba(45,226,255,.12);color:#bfefff;padding:3px 7px;border-radius:5px;border:1px solid rgba(45,226,255,.28);}
@@ -87,6 +88,8 @@ nav#mainNav{
   background:rgba(4,17,25,.65);
   scrollbar-width:none;
   -webkit-overflow-scrolling:touch;
+  min-width:0;
+  max-width:100%;
 }
 nav#mainNav::-webkit-scrollbar{display:none;}
 nav#mainNav button{
@@ -97,17 +100,19 @@ nav#mainNav button{
 nav#mainNav button.active{background:rgba(45,226,255,.13);color:var(--cyan);border-color:rgba(45,226,255,.3);}
 .badge{background:var(--red);color:#fff;font-size:10px;font-weight:900;padding:1px 6px;border-radius:20px;margin-left:4px;}
 
-#appMain{flex:1;min-height:0;padding:12px;overflow:hidden;}
+#appMain{flex:1;min-height:0;padding:12px;overflow:hidden;min-width:0;max-width:100%;}
 .view{height:100%;overflow:auto;padding-bottom:20px;}
 #view-game{overflow:hidden;}
 .app-footer{flex:0 0 auto;text-align:center;font-size:10px;letter-spacing:1.2px;color:rgba(150,220,240,.5);padding:7px;border-top:1px solid rgba(45,226,255,.1);}
 
 /* ---------- GAME ---------- */
-.game-layout{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;}
+.game-layout{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;min-width:0;max-width:100%;}
+.game-layout > *{min-width:0;max-width:100%;}
 .monitor-wrap{
   position:relative;min-height:0;border-radius:14px;overflow:hidden;
   background:#031019;border:1px solid rgba(45,226,255,.24);
   box-shadow:0 0 34px rgba(0,170,220,.14),inset 0 0 50px rgba(0,0,0,.85);
+  min-width:0;max-width:100%;
 }
 #ecgCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
 .hud{position:absolute;inset:0;pointer-events:none;}
@@ -129,12 +134,13 @@ nav#mainNav button.active{background:rgba(45,226,255,.13);color:var(--cyan);bord
 .game-side{
   min-height:0;background:var(--panel);border:1px solid rgba(45,226,255,.16);
   border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;
+  min-width:0;max-width:100%;
 }
 
 /* ---------- HISTORY STRIP (3-tier pills) ---------- */
-.history-wrap{margin-bottom:4px;}
+.history-wrap{margin-bottom:4px;min-width:0;max-width:100%;}
 .history-label{font-size:10px;color:var(--muted);letter-spacing:1.2px;margin-bottom:5px;text-transform:uppercase;}
-.history-strip{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;}
+.history-strip{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;min-width:0;max-width:100%;}
 .history-strip::-webkit-scrollbar{display:none;}
 .pill{
   flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;
@@ -160,17 +166,18 @@ nav#mainNav button.active{background:rgba(45,226,255,.13);color:var(--cyan);bord
 .pill.high::before{content:"★ ";font-size:9px;}
 
 /* ---------- INPUTS & BUTTONS ---------- */
-.field{display:flex;flex-direction:column;gap:5px;}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0;}
 .field label{font-size:11px;color:var(--muted);letter-spacing:.4px;}
 .limit-hint{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:4px;}
 input[type="number"],input[type="tel"],input[type="text"],select{
   width:100%;background:#03111a;border:1px solid rgba(45,226,255,.24);
   color:#fff;padding:9px 10px;border-radius:8px;font-weight:700;font-size:15px;outline:none;
+  min-width:0;max-width:100%;
 }
 input:focus,select:focus{border-color:rgba(45,226,255,.65);}
-.stake-row{display:flex;gap:6px;}
+.stake-row{display:flex;gap:6px;min-width:0;max-width:100%;}
 .stake-row input{flex:1;min-width:0;}
-.quick-btn{background:#0c2a39;border:1px solid rgba(45,226,255,.22);color:var(--cyan);border-radius:7px;padding:0 9px;font-weight:800;font-size:12px;}
+.quick-btn{background:#0c2a39;border:1px solid rgba(45,226,255,.22);color:var(--cyan);border-radius:7px;padding:0 9px;font-weight:800;font-size:12px;flex:0 0 auto;}
 .btn{border:none;border-radius:9px;padding:11px 13px;font-weight:800;font-size:14px;transition:transform .07s,opacity .15s;}
 .btn:active{transform:scale(.975);}
 .btn:disabled{opacity:.42;cursor:not-allowed;}
@@ -182,22 +189,22 @@ input:focus,select:focus{border-color:rgba(45,226,255,.65);}
 .btn-cashout{background:linear-gradient(90deg,#00c853,#00e676);color:#00220d;width:100%;font-size:14px;padding:13px;}
 .btn-cashout:disabled{background:#123842;color:#5b8a98;}
 
-.feed-box{flex:1;min-height:70px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding-right:3px;}
+.feed-box{flex:1;min-height:70px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:5px;padding-right:3px;min-width:0;max-width:100%;}
 .feed-title{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;}
-.feed-item{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.035);}
+.feed-item{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.035);min-width:0;}
 .feed-item.win{color:var(--green);}
 .feed-item.loss{color:#ff6b81;}
 .feed-item span:first-child{color:#d7f2ff;font-weight:600;}
-.fair-box{font-size:10.5px;color:var(--muted);background:var(--panel2);padding:8px 9px;border-radius:8px;border:1px solid rgba(45,226,255,.12);word-break:break-all;line-height:1.45;}
+.fair-box{font-size:10.5px;color:var(--muted);background:var(--panel2);padding:8px 9px;border-radius:8px;border:1px solid rgba(45,226,255,.12);word-break:break-all;line-height:1.45;min-width:0;max-width:100%;}
 .fair-box b{color:var(--cyan);}
 
 /* ---------- PANELS / TABLES ---------- */
-.panel-view{max-width:1000px;margin:0 auto;}
+.panel-view{max-width:1000px;margin:0 auto;min-width:0;}
 .panel-view h2{font-size:20px;margin-bottom:12px;color:var(--cyan);letter-spacing:.5px;}
 .panel-view h3{font-size:14px;margin:16px 0 8px;color:#bfefff;}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px;}
-.stat-card{background:var(--panel);border:1px solid rgba(45,226,255,.18);border-radius:11px;padding:12px;}
+.stat-card{background:var(--panel);border:1px solid rgba(45,226,255,.18);border-radius:11px;padding:12px;min-width:0;}
 .stat-label{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:4px;}
 .stat-val{font-size:18px;font-weight:900;color:#fff;}
 .stat-val.small{font-size:13px;font-weight:800;word-break:break-all;}
@@ -207,7 +214,7 @@ input:focus,select:focus{border-color:rgba(45,226,255,.65);}
 .info-line:last-child{border-bottom:none;}
 .info-line code{font-family:ui-monospace,Consolas,monospace;color:#c9f4ff;word-break:break-all;text-align:right;}
 
-.table-wrap{overflow:auto;background:var(--panel);border:1px solid rgba(45,226,255,.16);border-radius:11px;}
+.table-wrap{overflow:auto;background:var(--panel);border:1px solid rgba(45,226,255,.16);border-radius:11px;max-width:100%;}
 table{width:100%;border-collapse:collapse;font-size:12px;min-width:620px;}
 th,td{padding:9px 10px;text-align:left;border-bottom:1px solid rgba(45,226,255,.08);white-space:nowrap;}
 th{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:800;}
@@ -248,7 +255,7 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
 /* ---------- MODAL ---------- */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.74);display:none;align-items:center;justify-content:center;z-index:200;padding:14px;}
 .modal.open{display:flex;}
-.modal-card{width:min(440px,100%);max-height:92dvh;overflow-y:auto;background:#071d29;border:1px solid rgba(45,226,255,.5);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:11px;box-shadow:0 0 50px rgba(0,180,220,.22);}
+.modal-card{width:min(440px,100%);max-height:92dvh;overflow-y:auto;overflow-x:hidden;background:#071d29;border:1px solid rgba(45,226,255,.5);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:11px;box-shadow:0 0 50px rgba(0,180,220,.22);}
 .modal-head{display:flex;justify-content:space-between;align-items:center;}
 .modal-head b{font-size:16px;}
 .close-btn{background:transparent;border:none;color:#9fd9ea;font-size:18px;padding:2px 6px;}
@@ -275,13 +282,14 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
 .toast.show{opacity:1;transform:translate(-50%,0);}
 
 /* ============================================================
-   MOBILE — USER APP  ·  polished
+   MOBILE — USER APP  ·  centered layout, no horizontal overflow
    ============================================================ */
 
 @media (max-width: 880px) {
   html, body {
     height: auto;
     min-height: 100dvh;
+    max-width: 100%;
     overflow-y: auto;
     overflow-x: hidden;
   }
@@ -290,21 +298,26 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
   /* Prevent iOS zoom on input focus */
   input, select, textarea { font-size: 16px !important; }
 
-  /* ---------- AUTH ---------- */
+  /* ---------- AUTH — always centered ---------- */
   .auth-wrap {
+    position: fixed;
+    inset: 0;
     padding: 12px;
-    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow-y: auto;
   }
   .auth-card {
+    width: 100%;
+    max-width: 430px;
     padding: 18px 16px;
     border-radius: 14px;
     max-height: 96dvh;
     overflow-y: auto;
+    margin: 0 auto;
   }
-  .auth-brand { font-size: 16px; letter-spacing: 1.4px; margin-bottom: 12px; }
+  .auth-brand { font-size: 16px; letter-spacing: 1.4px; margin-bottom: 12px; justify-content: center; }
   .auth-brand span { font-size: 8px; padding: 2px 5px; }
   .auth-tab { padding: 10px; font-size: 13px; }
   .auth-form { gap: 7px; }
@@ -317,6 +330,8 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
   #appView {
     height: auto;
     min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
   }
@@ -326,6 +341,7 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
     flex: 0 0 46px;
     padding: 0 8px;
     gap: 5px;
+    width: 100%;
   }
   .brand { font-size: 13px; letter-spacing: 0.8px; }
   .brand span { display: none; }
@@ -359,6 +375,8 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    width: 100%;
+    max-width: 100%;
   }
   nav#mainNav::-webkit-scrollbar { display: none; }
   nav#mainNav button {
@@ -371,19 +389,32 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
 
   #appMain {
     padding: 8px;
-    overflow: visible;
+    overflow-x: hidden;
+    overflow-y: visible;
     height: auto;
     flex: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
-  .view { height: auto; overflow: visible; padding-bottom: 12px; }
+  .view { height: auto; overflow: visible; padding-bottom: 12px; width: 100%; max-width: 100%; }
   #view-game { overflow: visible; }
   .app-footer { font-size: 9px; padding: 5px; flex: 0 0 auto; }
 
-  /* ---------- GAME VIEW ---------- */
+  /* ---------- GAME VIEW — the critical fix ---------- */
   .game-layout {
-    grid-template-columns: 1fr;
+    /* CRITICAL: minmax(0,1fr) allows the column to shrink below content size.
+       1fr alone means min-content minimum → column expands past viewport → right shift */
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
     gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .game-layout > * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .monitor-wrap {
@@ -392,6 +423,9 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
     min-height: 180px;
     max-height: 300px;
     border-radius: 12px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
   }
 
   .hud-top { top: 6px; left: 8px; right: 8px; gap: 5px; }
@@ -415,10 +449,13 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
     padding: 9px;
     border-radius: 12px;
     overflow: visible;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 
   /* History — ALWAYS visible on mobile */
-  .history-wrap { margin-bottom: 0; }
+  .history-wrap { margin-bottom: 0; width: 100%; max-width: 100%; }
   .history-label {
     font-size: 9px;
     letter-spacing: 1px;
@@ -430,6 +467,8 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     padding-bottom: 1px;
+    width: 100%;
+    max-width: 100%;
   }
   .history-strip::-webkit-scrollbar { display: none; }
   .pill { padding: 3px 7px; font-size: 10.5px; }
@@ -470,6 +509,7 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
     max-height: 130px;
     min-height: 70px;
     gap: 4px;
+    overflow-x: hidden;
   }
   .feed-title { font-size: 9px; letter-spacing: 1px; }
   .feed-item { font-size: 11px; padding: 4px 6px; border-radius: 5px; }
@@ -482,12 +522,12 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
   }
 
   /* ---------- OTHER VIEWS ---------- */
-  .panel-view { padding: 4px; }
+  .panel-view { padding: 4px; width: 100%; max-width: 100%; }
   .panel-view h2 { font-size: 17px; margin-bottom: 10px; }
   .panel-view h3 { font-size: 13px; margin: 12px 0 6px; }
   .panel-head { flex-wrap: wrap; gap: 6px; }
   .panel-head h2 { margin-bottom: 0; flex: 1; min-width: 0; }
-  .cards { grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
   .stat-card { padding: 9px 10px; border-radius: 9px; }
   .stat-label { font-size: 9px; }
   .stat-val { font-size: 15px; }
@@ -499,6 +539,7 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     border-radius: 9px;
+    max-width: 100%;
   }
   table { font-size: 11.5px; min-width: 600px; }
   th { font-size: 9.5px; padding: 8px; }
@@ -525,12 +566,15 @@ td.mono{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#9fd9
   .profile-form { padding: 11px; border-radius: 10px; gap: 8px; }
   .profile-form .btn { align-self: stretch; width: 100%; }
 
-  .account-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .account-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .security-note { font-size: 11px; padding: 10px; border-radius: 9px; }
 
   /* ---------- MODALS ---------- */
   .modal { padding: 8px; }
   .modal-card {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
     padding: 14px;
     gap: 9px;
     border-radius: 12px;
